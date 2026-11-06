@@ -144,6 +144,9 @@
     <string name="brightness_hidden">Hidden</string>
     <string name="brightness_show_expanded">Show when quick settings is expanded</string>
     <string name="brightness_always_visible">Always Visible</string>
+    <string name="blur">Blur</string>
+    <string name="qs_blur">Quick Settings Blur</string>
+    <string name="qs_blur_summary">Blur the background of Quick Settings and the notification shade. Turn off to use solid colors.</string>
     <string name="position_bottom">Bottom</string>
     <string name="position_top">Top</string>
     <string name="status_bar_icons">Status Bar Icons</string>

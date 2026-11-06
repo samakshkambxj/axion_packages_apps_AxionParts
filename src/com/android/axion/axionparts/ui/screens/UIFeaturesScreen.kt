@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BlurOn
 import androidx.compose.material.icons.filled.DynamicFeed
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.SignalCellularAlt
@@ -226,6 +227,20 @@ fun QuickSettingsContent(modifier: Modifier = Modifier) {
                             "1" to stringResource(R.string.position_top),
                         ),
                     defaultValue = "0",
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        PreferenceGroup(title = stringResource(R.string.blur)) {
+            item {
+                SystemSettingSwitch(
+                    settingKey = "qs_blur_enabled",
+                    title = stringResource(R.string.qs_blur),
+                    summary = stringResource(R.string.qs_blur_summary),
+                    defaultValue = true,
+                    icon = Icons.Default.BlurOn,
                 )
             }
         }

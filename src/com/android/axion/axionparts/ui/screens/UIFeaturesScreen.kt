@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DynamicFeed
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.SignalCellularAlt
+import androidx.compose.material.icons.filled.SwipeVertical
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -45,6 +46,7 @@ private enum class UIFeaturesSubScreen {
     STATUS_BAR,
     DYNAMIC_BAR,
     DYNAMIC_BAR_GUIDE,
+    SCROLL_BOUNCE,
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -59,6 +61,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.STATUS_BAR -> stringResource(R.string.status_bar)
             UIFeaturesSubScreen.DYNAMIC_BAR -> stringResource(R.string.dynamic_bar)
             UIFeaturesSubScreen.DYNAMIC_BAR_GUIDE -> stringResource(R.string.dynamic_bar_guide_title)
+            UIFeaturesSubScreen.SCROLL_BOUNCE -> stringResource(R.string.scroll_bounce)
         }
 
     val handleBack: () -> Unit = {
@@ -113,6 +116,9 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                         },
                         onNavigateToStatusBar = { currentScreen = UIFeaturesSubScreen.STATUS_BAR },
                         onNavigateToDynamicBar = { currentScreen = UIFeaturesSubScreen.DYNAMIC_BAR },
+                        onNavigateToScrollBounce = {
+                            currentScreen = UIFeaturesSubScreen.SCROLL_BOUNCE
+                        },
                     )
                 UIFeaturesSubScreen.QUICK_SETTINGS ->
                     QuickSettingsContent(modifier = Modifier.padding(innerPadding))
@@ -125,6 +131,8 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                     )
                 UIFeaturesSubScreen.DYNAMIC_BAR_GUIDE ->
                     DynamicBarGuideContent(modifier = Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.SCROLL_BOUNCE ->
+                    ScrollBounceContent(modifier = Modifier.padding(innerPadding))
             }
         }
     }
@@ -136,6 +144,7 @@ private fun UIFeaturesMainContent(
     onNavigateToQuickSettings: () -> Unit,
     onNavigateToStatusBar: () -> Unit,
     onNavigateToDynamicBar: () -> Unit,
+    onNavigateToScrollBounce: () -> Unit,
 ) {
     Column(
         modifier =
@@ -166,6 +175,18 @@ private fun UIFeaturesMainContent(
                 modifier = Modifier.weight(1f),
             )
         }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        FeatureCard(
+            title = stringResource(R.string.scroll_bounce),
+            subtitle = stringResource(R.string.scroll_bounce_description),
+            icon = Icons.Filled.SwipeVertical,
+            onClick = onNavigateToScrollBounce,
+            illustrationColor = MaterialTheme.colorScheme.primaryContainer,
+            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         Spacer(modifier = Modifier.height(32.dp))
     }

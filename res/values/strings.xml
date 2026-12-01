@@ -149,6 +149,21 @@
     <string name="status_bar_icons">Status Bar Icons</string>
     <string name="status_bar_tuner">Status Bar Tuner</string>
     <string name="status_bar_tuner_summary">Show or hide status bar icons</string>
+    <string name="scroll_bounce">Scroll Bounce</string>
+    <string name="scroll_bounce_description">Springy overscroll effect for scrolling</string>
+    <string name="scroll_bounce_spring">Spring Scrolling</string>
+    <string name="scroll_bounce_enabled">Use spring scrolling</string>
+    <string name="scroll_bounce_enabled_summary">Let content bounce gently at the ends of a page</string>
+    <string name="scroll_bounce_tuning">Tuning</string>
+    <string name="scroll_bounce_stiffness">Spring stiffness</string>
+    <string name="scroll_bounce_stiffness_summary">Higher values return to rest faster</string>
+    <string name="scroll_bounce_damping">Bounce damping</string>
+    <string name="scroll_bounce_damping_summary">Lower values make the return more bouncy</string>
+    <string name="scroll_bounce_stretch">Maximum overscroll</string>
+    <string name="scroll_bounce_stretch_summary">How far content can move beyond a scroll edge</string>
+    <string name="scroll_bounce_velocity">Fling response</string>
+    <string name="scroll_bounce_velocity_summary">How strongly a fling bounces at the end of a list</string>
+    <string name="scroll_bounce_footer">Applies to the Settings app, including its Compose screens. Changes take effect on your next scroll.</string>
     
     <!-- Sound Features -->
     <string name="per_app_volume">Per-App Volume</string>

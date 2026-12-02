@@ -26,6 +26,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.android.axion.axionparts.ui.DashboardScreen
 import com.android.axion.axionparts.ui.theme.AxionPartsTheme
+import com.android.axion.compose.overscroll.AxSpringOverscroll
 import com.google.android.material.color.DynamicColors
 
 class DashboardActivity : ComponentActivity() {
@@ -60,12 +61,14 @@ class DashboardActivity : ComponentActivity() {
         }
 
         setContent {
-            AxionPartsTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                ) {
-                    DashboardScreen(initialDetailScreen = initialScreen)
+            AxSpringOverscroll {
+                AxionPartsTheme {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                    ) {
+                        DashboardScreen(initialDetailScreen = initialScreen)
+                    }
                 }
             }
         }

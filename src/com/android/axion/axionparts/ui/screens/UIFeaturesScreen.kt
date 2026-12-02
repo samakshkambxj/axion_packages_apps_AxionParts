@@ -162,6 +162,18 @@ private fun UIFeaturesMainContent(
     ) {
         Spacer(modifier = Modifier.height(8.dp))
 
+        FeatureCard(
+            title = stringResource(R.string.quick_settings),
+            subtitle = stringResource(R.string.quick_settings_description),
+            icon = Icons.Filled.Tune,
+            onClick = onNavigateToQuickSettings,
+            illustrationColor = MaterialTheme.colorScheme.primaryContainer,
+            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),

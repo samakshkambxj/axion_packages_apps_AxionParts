@@ -135,6 +135,12 @@
     <string name="user_interface">User Interface</string>
     <string name="quick_settings">Quick Settings</string>
     <string name="quick_settings_description">Brightness slider, tiles &amp; panel customization</string>
+    <string name="volume_panel">Volume Panel</string>
+    <string name="volume_panel_description">Choose the volume panel appearance</string>
+    <string name="volume_panel_style">Volume panel style</string>
+    <string name="volume_panel_style_summary">Select the style used by the system volume panel</string>
+    <string name="volume_panel_style_axion">Axion</string>
+    <string name="volume_panel_style_motorola" translatable="false">Motorola</string>
     <string name="status_bar">Status Bar</string>
     <string name="status_bar_description">Clock, icons and network indicators</string>
     <string name="brightness_slider">Brightness Slider</string>

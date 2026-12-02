@@ -1,6 +1,7 @@
 package com.android.axion.axionparts.ui.screens
 
 import android.content.Intent
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -26,6 +27,7 @@ import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.SignalCellularAlt
 import androidx.compose.material.icons.filled.SwipeVertical
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,6 +46,7 @@ import com.android.axion.compose.scaffold.AxionScaffold
 private enum class UIFeaturesSubScreen {
     MAIN,
     QUICK_SETTINGS,
+    VOLUME_PANEL,
     STATUS_BAR,
     DYNAMIC_BAR,
     AX_BAR,
@@ -60,6 +63,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
         when (currentScreen) {
             UIFeaturesSubScreen.MAIN -> stringResource(R.string.user_interface)
             UIFeaturesSubScreen.QUICK_SETTINGS -> stringResource(R.string.quick_settings)
+            UIFeaturesSubScreen.VOLUME_PANEL -> stringResource(R.string.volume_panel)
             UIFeaturesSubScreen.STATUS_BAR -> stringResource(R.string.status_bar)
             UIFeaturesSubScreen.DYNAMIC_BAR -> stringResource(R.string.dynamic_bar)
             UIFeaturesSubScreen.AX_BAR -> stringResource(R.string.axbar_title)
@@ -117,6 +121,9 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                         onNavigateToQuickSettings = {
                             currentScreen = UIFeaturesSubScreen.QUICK_SETTINGS
                         },
+                        onNavigateToVolumePanel = {
+                            currentScreen = UIFeaturesSubScreen.VOLUME_PANEL
+                        },
                         onNavigateToStatusBar = { currentScreen = UIFeaturesSubScreen.STATUS_BAR },
                         onNavigateToDynamicBar = { currentScreen = UIFeaturesSubScreen.DYNAMIC_BAR },
                         onNavigateToAxBar = { currentScreen = UIFeaturesSubScreen.AX_BAR },
@@ -126,6 +133,8 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                     )
                 UIFeaturesSubScreen.QUICK_SETTINGS ->
                     QuickSettingsContent(modifier = Modifier.padding(innerPadding))
+                UIFeaturesSubScreen.VOLUME_PANEL ->
+                    VolumePanelContent(modifier = Modifier.padding(innerPadding))
                 UIFeaturesSubScreen.STATUS_BAR ->
                     StatusBarContent(modifier = Modifier.padding(innerPadding))
                 UIFeaturesSubScreen.DYNAMIC_BAR ->
@@ -151,6 +160,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
 private fun UIFeaturesMainContent(
     modifier: Modifier = Modifier,
     onNavigateToQuickSettings: () -> Unit,
+    onNavigateToVolumePanel: () -> Unit,
     onNavigateToStatusBar: () -> Unit,
     onNavigateToDynamicBar: () -> Unit,
     onNavigateToAxBar: () -> Unit,
@@ -167,6 +177,18 @@ private fun UIFeaturesMainContent(
             subtitle = stringResource(R.string.quick_settings_description),
             icon = Icons.Filled.Tune,
             onClick = onNavigateToQuickSettings,
+            illustrationColor = MaterialTheme.colorScheme.primaryContainer,
+            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        FeatureCard(
+            title = stringResource(R.string.volume_panel),
+            subtitle = stringResource(R.string.volume_panel_description),
+            icon = Icons.Filled.VolumeUp,
+            onClick = onNavigateToVolumePanel,
             illustrationColor = MaterialTheme.colorScheme.primaryContainer,
             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
             modifier = Modifier.fillMaxWidth(),
@@ -221,6 +243,42 @@ private fun UIFeaturesMainContent(
             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
             modifier = Modifier.fillMaxWidth(),
         )
+
+        Spacer(modifier = Modifier.height(32.dp))
+    }
+}
+
+@Composable
+fun VolumePanelContent(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val style by rememberSettingString("compose_volume_style", SettingsType.SYSTEM, "0")
+    Column(
+        modifier =
+            modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
+    ) {
+        Spacer(modifier = Modifier.height(8.dp))
+
+        PreferenceGroup(title = stringResource(R.string.volume_panel_style)) {
+            item {
+                ListPreference(
+                    title = stringResource(R.string.volume_panel_style),
+                    summary = stringResource(R.string.volume_panel_style_summary),
+                    options =
+                        listOf(
+                            "0" to stringResource(R.string.volume_panel_style_axion),
+                            "2" to stringResource(R.string.volume_panel_style_motorola),
+                        ),
+                    value = style,
+                    onValueChange = { value ->
+                        Settings.System.putInt(
+                            context.contentResolver,
+                            "compose_volume_style",
+                            value.toInt(),
+                        )
+                    },
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(32.dp))
     }

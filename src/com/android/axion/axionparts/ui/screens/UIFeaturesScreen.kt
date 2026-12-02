@@ -46,6 +46,7 @@ private enum class UIFeaturesSubScreen {
     QUICK_SETTINGS,
     STATUS_BAR,
     DYNAMIC_BAR,
+    AX_BAR,
     DYNAMIC_BAR_GUIDE,
     SCROLL_BOUNCE,
 }
@@ -61,6 +62,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
             UIFeaturesSubScreen.QUICK_SETTINGS -> stringResource(R.string.quick_settings)
             UIFeaturesSubScreen.STATUS_BAR -> stringResource(R.string.status_bar)
             UIFeaturesSubScreen.DYNAMIC_BAR -> stringResource(R.string.dynamic_bar)
+            UIFeaturesSubScreen.AX_BAR -> stringResource(R.string.axbar_title)
             UIFeaturesSubScreen.DYNAMIC_BAR_GUIDE -> stringResource(R.string.dynamic_bar_guide_title)
             UIFeaturesSubScreen.SCROLL_BOUNCE -> stringResource(R.string.scroll_bounce)
         }
@@ -117,6 +119,7 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                         },
                         onNavigateToStatusBar = { currentScreen = UIFeaturesSubScreen.STATUS_BAR },
                         onNavigateToDynamicBar = { currentScreen = UIFeaturesSubScreen.DYNAMIC_BAR },
+                        onNavigateToAxBar = { currentScreen = UIFeaturesSubScreen.AX_BAR },
                         onNavigateToScrollBounce = {
                             currentScreen = UIFeaturesSubScreen.SCROLL_BOUNCE
                         },
@@ -129,6 +132,11 @@ fun UIFeaturesScreen(onBackClick: () -> Unit) {
                     DynamicBarMainContent(
                         modifier = Modifier.padding(innerPadding),
                         onNavigateToGuide = { currentScreen = UIFeaturesSubScreen.DYNAMIC_BAR_GUIDE },
+                    )
+                UIFeaturesSubScreen.AX_BAR ->
+                    AxBarContent(
+                        modifier = Modifier.padding(innerPadding),
+                        onBackClick = handleBack,
                     )
                 UIFeaturesSubScreen.DYNAMIC_BAR_GUIDE ->
                     DynamicBarGuideContent(modifier = Modifier.padding(innerPadding))
@@ -145,6 +153,7 @@ private fun UIFeaturesMainContent(
     onNavigateToQuickSettings: () -> Unit,
     onNavigateToStatusBar: () -> Unit,
     onNavigateToDynamicBar: () -> Unit,
+    onNavigateToAxBar: () -> Unit,
     onNavigateToScrollBounce: () -> Unit,
 ) {
     Column(
@@ -176,6 +185,18 @@ private fun UIFeaturesMainContent(
                 modifier = Modifier.weight(1f),
             )
         }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        FeatureCard(
+            title = stringResource(R.string.axbar_title),
+            subtitle = stringResource(R.string.axbar_summary),
+            icon = Icons.Filled.Tune,
+            onClick = onNavigateToAxBar,
+            illustrationColor = MaterialTheme.colorScheme.primaryContainer,
+            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         Spacer(modifier = Modifier.height(12.dp))
 

@@ -135,6 +135,20 @@
     <string name="user_interface">User Interface</string>
     <string name="quick_settings">Quick Settings</string>
     <string name="quick_settings_description">Brightness slider, tiles &amp; panel customization</string>
+    <string name="qs_media_player">Media player</string>
+    <string name="qs_media_style">2×2 media player style</string>
+    <string name="qs_media_wide_style">4×2 media player style</string>
+    <string name="qs_notification_media_style">Notification media player</string>
+    <string name="lockscreen_media_player_style">Media player style</string>
+    <string name="media_player_style_summary">Choose a media player layout</string>
+    <string name="media_style_default">Stock</string>
+    <string name="media_style_artwork">Artwork</string>
+    <string name="media_style_album_cover">Album Cover</string>
+    <string name="media_style_album_art">Album Art</string>
+    <string name="media_style_one_ui" translatable="false">One UI</string>
+    <string name="media_style_cos" translatable="false">COS</string>
+    <string name="media_style_axion">Axion</string>
+    <string name="media_style_none">Hidden</string>
     <string name="volume_panel">Volume Panel</string>
     <string name="volume_panel_description">Choose the volume panel appearance</string>
     <string name="volume_panel_style">Volume panel style</string>

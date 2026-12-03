@@ -88,6 +88,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -354,11 +355,41 @@ fun EdgeLightContent(modifier: Modifier = Modifier) {
 
 @Composable
 fun LockscreenMediaContent(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val mediaPlayerStyle by
+        rememberSettingString("lockscreen_media_player_style", SettingsType.SYSTEM, "4")
     Column(
         modifier =
             modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
     ) {
         Spacer(modifier = Modifier.height(8.dp))
+
+        PreferenceGroup(title = stringResource(R.string.qs_media_player)) {
+            item {
+                ListPreference(
+                    title = stringResource(R.string.lockscreen_media_player_style),
+                    summary = stringResource(R.string.media_player_style_summary),
+                    options =
+                        listOf(
+                            "0" to stringResource(R.string.media_style_default),
+                            "1" to stringResource(R.string.media_style_album_art),
+                            "2" to stringResource(R.string.media_style_one_ui),
+                            "3" to stringResource(R.string.media_style_cos),
+                            "4" to stringResource(R.string.media_style_axion),
+                        ),
+                    value = mediaPlayerStyle,
+                    onValueChange = { value ->
+                        Settings.System.putInt(
+                            context.contentResolver,
+                            "lockscreen_media_player_style",
+                            value.toInt(),
+                        )
+                    },
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         PreferenceGroup(title = stringResource(R.string.general)) {
             item {

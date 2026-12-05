@@ -1,7 +1,5 @@
 package com.android.axion.axionparts.ui.screens
 
-import android.app.ActivityManager
-import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
@@ -332,9 +330,6 @@ fun QuickSettingsContent(modifier: Modifier = Modifier) {
                                 "ax_qs_panel_style",
                                 value.toInt(),
                             )
-                            val activityManager =
-                                context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-                            activityManager.forceStopPackage("com.android.systemui")
                         }
                     },
                 )
@@ -379,33 +374,35 @@ fun QuickSettingsContent(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.height(16.dp))
         }
 
-        PreferenceGroup(title = stringResource(R.string.brightness_slider)) {
-            item {
-                SecureListPreference(
-                    key = "qs_brightness_slider_enabled",
-                    title = stringResource(R.string.brightness_slider),
-                    summary = stringResource(R.string.brightness_slider_summary),
-                    options =
-                        listOf(
-                            "0" to stringResource(R.string.brightness_hidden),
-                            "1" to stringResource(R.string.brightness_show_expanded),
-                            "2" to stringResource(R.string.brightness_always_visible),
-                        ),
-                    defaultValue = "2",
-                )
-            }
-            item {
-                SecureListPreference(
-                    key = "qs_brightness_slider_top",
-                    title = stringResource(R.string.brightness_slider_position),
-                    summary = stringResource(R.string.brightness_slider_position_summary),
-                    options =
-                        listOf(
-                            "0" to stringResource(R.string.position_bottom),
-                            "1" to stringResource(R.string.position_top),
-                        ),
-                    defaultValue = "0",
-                )
+        if (panelStyle == "1") {
+            PreferenceGroup(title = stringResource(R.string.brightness_slider)) {
+                item {
+                    SecureListPreference(
+                        key = "qs_show_brightness_slider",
+                        title = stringResource(R.string.brightness_slider),
+                        summary = stringResource(R.string.brightness_slider_summary),
+                        options =
+                            listOf(
+                                "0" to stringResource(R.string.brightness_hidden),
+                                "1" to stringResource(R.string.brightness_show_expanded),
+                                "2" to stringResource(R.string.brightness_always_visible),
+                            ),
+                        defaultValue = "1",
+                    )
+                }
+                item {
+                    SecureListPreference(
+                        key = "qs_brightness_slider_position",
+                        title = stringResource(R.string.brightness_slider_position),
+                        summary = stringResource(R.string.brightness_slider_position_summary),
+                        options =
+                            listOf(
+                                "1" to stringResource(R.string.position_bottom),
+                                "0" to stringResource(R.string.position_top),
+                            ),
+                        defaultValue = "0",
+                    )
+                }
             }
         }
 

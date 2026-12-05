@@ -139,6 +139,10 @@
     <string name="qs_panel_style_summary">Changing the panel style restarts SystemUI</string>
     <string name="qs_panel_style_modular">Modular</string>
     <string name="qs_panel_style_stock">Stock</string>
+    <string name="qs_panel_layout">Panel layout</string>
+    <string name="qs_panel_layout_summary">Show quick settings together with notifications or in a split panel. Changing this restarts SystemUI.</string>
+    <string name="qs_panel_together">Together</string>
+    <string name="qs_panel_split">Split</string>
     <string name="qs_media_player">Media player</string>
     <string name="qs_media_style">2×2 media player style</string>
     <string name="qs_media_wide_style">4×2 media player style</string>
@@ -168,6 +172,8 @@
     <string name="brightness_hidden">Hidden</string>
     <string name="brightness_show_expanded">Show when quick settings is expanded</string>
     <string name="brightness_always_visible">Always Visible</string>
+    <string name="volume_slider">Volume Slider</string>
+    <string name="volume_slider_summary">Show the media volume slider in the stock Quick Settings panel</string>
     <string name="blur">Blur</string>
     <string name="qs_blur">Quick Settings Blur</string>
     <string name="qs_blur_summary">Blur the background of Quick Settings and the notification shade. Turn off to use solid colors.</string>

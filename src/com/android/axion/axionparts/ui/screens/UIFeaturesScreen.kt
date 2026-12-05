@@ -334,6 +334,21 @@ fun QuickSettingsContent(modifier: Modifier = Modifier) {
                     },
                 )
             }
+            if (panelStyle == "1") {
+                item {
+                    SecureListPreference(
+                        key = "ax_qs_panel_mode",
+                        title = stringResource(R.string.qs_panel_layout),
+                        summary = stringResource(R.string.qs_panel_layout_summary),
+                        options =
+                            listOf(
+                                "0" to stringResource(R.string.qs_panel_together),
+                                "1" to stringResource(R.string.qs_panel_split),
+                            ),
+                        defaultValue = "0",
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -401,6 +416,23 @@ fun QuickSettingsContent(modifier: Modifier = Modifier) {
                                 "0" to stringResource(R.string.position_top),
                             ),
                         defaultValue = "0",
+                    )
+                }
+            }
+
+            PreferenceGroup(title = stringResource(R.string.volume_slider)) {
+                item {
+                    SecureListPreference(
+                        key = "ax_stock_qs_volume_slider_enabled",
+                        title = stringResource(R.string.volume_slider),
+                        summary = stringResource(R.string.volume_slider_summary),
+                        options =
+                            listOf(
+                                "0" to stringResource(R.string.brightness_hidden),
+                                "1" to stringResource(R.string.brightness_show_expanded),
+                                "2" to stringResource(R.string.brightness_always_visible),
+                            ),
+                        defaultValue = "1",
                     )
                 }
             }

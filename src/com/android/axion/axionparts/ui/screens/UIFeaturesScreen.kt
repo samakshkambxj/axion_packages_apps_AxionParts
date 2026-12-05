@@ -1,5 +1,7 @@
 package com.android.axion.axionparts.ui.screens
 
+import android.app.ActivityManager
+import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
@@ -304,45 +306,78 @@ private fun mediaPlayerStyleOptions(
 
 @Composable
 fun QuickSettingsContent(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val panelStyle by rememberSettingString("ax_qs_panel_style", SettingsType.SECURE, "0")
     Column(
         modifier =
             modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
     ) {
         Spacer(modifier = Modifier.height(8.dp))
 
-        PreferenceGroup(title = stringResource(R.string.qs_media_player)) {
+        PreferenceGroup(title = stringResource(R.string.qs_panel_style)) {
             item {
-                SecureListPreference(
-                    key = "ax_qs_media_style",
-                    title = stringResource(R.string.qs_media_style),
-                    summary = stringResource(R.string.media_player_style_summary),
-                    options = mediaPlayerStyleOptions(includeAxion = true),
-                    defaultValue = "3",
-                )
-            }
-            item {
-                SecureListPreference(
-                    key = "ax_qs_media_wide_style",
-                    title = stringResource(R.string.qs_media_wide_style),
-                    summary = stringResource(R.string.media_player_style_summary),
-                    options = mediaPlayerStyleOptions(includeAxion = true),
-                    defaultValue = "3",
-                )
-            }
-            item {
-                SecureListPreference(
-                    key = "ax_qs_show_notification_media",
-                    title = stringResource(R.string.qs_notification_media_style),
-                    summary = stringResource(R.string.media_player_style_summary),
+                ListPreference(
+                    title = stringResource(R.string.qs_panel_style),
+                    summary = stringResource(R.string.qs_panel_style_summary),
                     options =
-                        listOf("0" to stringResource(R.string.media_style_none)) +
-                            mediaPlayerStyleOptions(includeAxion = true, notification = true),
-                    defaultValue = "4",
+                        listOf(
+                            "0" to stringResource(R.string.qs_panel_style_modular),
+                            "1" to stringResource(R.string.qs_panel_style_stock),
+                        ),
+                    value = panelStyle,
+                    onValueChange = { value ->
+                        if (value != panelStyle) {
+                            Settings.Secure.putInt(
+                                context.contentResolver,
+                                "ax_qs_panel_style",
+                                value.toInt(),
+                            )
+                            val activityManager =
+                                context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+                            activityManager.forceStopPackage("com.android.systemui")
+                        }
+                    },
                 )
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        if (panelStyle == "0") {
+            PreferenceGroup(title = stringResource(R.string.qs_media_player)) {
+                item {
+                    SecureListPreference(
+                        key = "ax_qs_media_style",
+                        title = stringResource(R.string.qs_media_style),
+                        summary = stringResource(R.string.media_player_style_summary),
+                        options = mediaPlayerStyleOptions(includeAxion = true),
+                        defaultValue = "3",
+                    )
+                }
+                item {
+                    SecureListPreference(
+                        key = "ax_qs_media_wide_style",
+                        title = stringResource(R.string.qs_media_wide_style),
+                        summary = stringResource(R.string.media_player_style_summary),
+                        options = mediaPlayerStyleOptions(includeAxion = true),
+                        defaultValue = "3",
+                    )
+                }
+                item {
+                    SecureListPreference(
+                        key = "ax_qs_show_notification_media",
+                        title = stringResource(R.string.qs_notification_media_style),
+                        summary = stringResource(R.string.media_player_style_summary),
+                        options =
+                            listOf("0" to stringResource(R.string.media_style_none)) +
+                                mediaPlayerStyleOptions(includeAxion = true, notification = true),
+                        defaultValue = "4",
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+        }
 
         PreferenceGroup(title = stringResource(R.string.brightness_slider)) {
             item {
